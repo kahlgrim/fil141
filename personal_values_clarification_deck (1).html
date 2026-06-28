@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Values Clarification Deck</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            header, 
+            nav, 
+            .no-print, 
+            button, 
+            input, 
+            textarea,
+            .search-container,
+            .card-actions,
+            #control-panel,
+            #columns-container,
+            #custom-value-creator,
+            #toast-notification {
+                display: none !important;
+            }
+            .print-report-container {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .page-break-inside-avoid {
+                page-break-inside: avoid;
+            }
+        }
+        @media screen {
+            .print-report-container {
+                display: none;
+            }
+        }
+        /* Custom scrollbar styling for slick lists */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+        /* Pulse animation for key highlight indicators */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+        .pulse-accent {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 antialiased">
+
+    <!-- SCREEN HEADER -->
+    <header class="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 text-white shadow-md border-b border-slate-700/50 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase flex items-center gap-1">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i> Discovery & Clarity Tool
+                    </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Personal Values Clarification Deck</h1>
+                <p class="text-slate-300 text-sm mt-1 max-w-2xl">
+                    Clarify your true priorities by sorting 35 core human values from your <span class="underline font-semibold text-white">Values Assignment Handout-1.pdf</span> resource.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button 
+                    onclick="toggleGuide()"
+                    class="bg-slate-855 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 border border-slate-700"
+                >
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    <span id="guide-btn-text">Hide Guide</span>
+                </button>
+                <button 
+                    onclick="showResetModal()"
+                    class="bg-slate-800 hover:bg-slate-750 text-slate-200 px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 border border-slate-700"
+                >
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+                </button>
+                <button 
+                    onclick="triggerPrint()"
+                    class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-semibold tracking-wide shadow-md hover:shadow-lg transition flex items-center gap-2 border border-indigo-500"
+                >
+                    <i data-lucide="printer" class="w-4 h-4"></i> Save as PDF / Print
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TOAST NOTIFICATION CONTAINER (NON-ALERT POPUPS) -->
+    <div id="toast-notification" class="fixed top-5 right-5 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-md bg-slate-900 text-white p-4 rounded-xl shadow-2xl border border-slate-700 flex items-start gap-3 pointer-events-none no-print">
+        <div class="bg-amber-500/20 text-amber-400 p-1 rounded-lg">
+            <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h5 class="text-xs font-bold text-white uppercase tracking-wider" id="toast-title">Notice</h5>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed" id="toast-msg">Notification text goes here.</p>
+        </div>
+    </div>
+
+    <!-- MAIN SCREEN CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-6 no-print">
+
+        <!-- INSTRUCTIONS GUIDE WITH CLARIFYING WORK STATEMENT -->
+        <div id="instructions-guide" class="bg-indigo-950 text-white rounded-2xl shadow-md border border-slate-800 p-6 relative overflow-hidden transition-all duration-300">
+            <button 
+                onclick="toggleGuide()"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 p-1 rounded-full hover:bg-slate-900 transition"
+                title="Dismiss instructions"
+            >
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-start gap-4">
+                <div class="bg-indigo-900/50 p-3 rounded-xl border border-indigo-700/50 text-indigo-400 shrink-0 hidden sm:block">
+                    <i data-lucide="sparkles" class="w-6 h-6 pulse-accent"></i>
+                </div>
+                <div class="space-y-2.5">
+                    <h3 class="font-bold text-lg">Goal: Prioritize Your Life Foundations</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed max-w-4xl font-medium">
+                        "Identify your values by sorting the attached list into a personalized and prioritized list of your top values"
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-indigo-900/80">
+                        <div class="bg-indigo-900/30 p-3 rounded-xl border border-indigo-900/50 text-[11px] leading-relaxed">
+                          <strong class="text-indigo-300 block mb-1">1. Sort Cards Into Two Piles</strong>
+                          Evaluate the 35 values from <span class="font-bold text-slate-100">Values Assignment Handout-1.pdf</span>. Drag or click cards to place them into the <span class="text-indigo-400 font-bold">Discard Pile</span> or the <span class="text-indigo-300 font-bold">Personal Values</span> stack.
+                        </div>
+                        <div class="bg-indigo-900/30 p-3 rounded-xl border border-indigo-900/50 text-[11px] leading-relaxed">
+                          <strong class="text-indigo-300 block mb-1">2. Curate Your Top 15</strong>
+                          To ensure deep focus, you can save <strong class="text-white">up to 15 qualities</strong> in your Personal Values stack. Sort these 15 from top to bottom by relative priority.
+                        </div>
+                        <div class="bg-indigo-900/30 p-3 rounded-xl border border-indigo-900/50 text-[11px] leading-relaxed">
+                          <strong class="text-indigo-300 block mb-1">3. Custom Values & Export</strong>
+                          Can't find a core priority in our Handout? Build your own custom card! When finished, write a short reflection and click <strong class="text-indigo-400">Save as PDF / Print</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- METADATA FIELD & PROGRESS STATS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            <!-- Metadata Entry Card -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-4">
+                <div class="flex-1">
+                    <label for="user-name" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Owner Name</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </span>
+                        <input
+                            id="user-name"
+                            type="text"
+                            placeholder="Enter your name (e.g., Jane Doe)"
+                            oninput="updatePrintMetadata()"
+                            class="w-full pl-9 pr-3 py-1.5 bg-slate-50/50 border border-slate-200 hover:border-slate-300 focus:border-indigo-500 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        />
+                    </div>
+                </div>
+                
+                <div class="flex-1">
+                    <label for="user-title" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Document Title</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </span>
+                        <input
+                            id="user-title"
+                            type="text"
+                            value="My Personal Core Values"
+                            oninput="updatePrintMetadata()"
+                            class="w-full pl-9 pr-3 py-1.5 bg-slate-50/50 border border-slate-200 hover:border-slate-300 focus:border-indigo-500 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracker Card -->
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+                <div class="space-y-1">
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Allocation Progress</div>
+                    <div class="text-xl font-black text-slate-900 font-mono">
+                        <span id="sorted-count-text">0</span> <span class="text-xs text-slate-400 font-normal">of</span> <span id="total-count-text">35</span> <span class="text-[11px] text-slate-400 font-bold font-sans">Sorted</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="relative flex items-center justify-center">
+                        <svg class="w-12 h-12 transform -rotate-90">
+                            <circle cx="24" cy="24" r="20" stroke="#f1f5f9" stroke-width="4" fill="transparent" />
+                            <circle id="progress-circle" cx="24" cy="24" r="20" stroke="#4f46e5" stroke-width="4" fill="transparent" 
+                                stroke-dasharray="125.6"
+                                stroke-dashoffset="125.6"
+                                class="transition-all duration-500"
+                            />
+                        </svg>
+                        <span id="progress-percentage-text" class="absolute text-[10px] font-black font-mono text-slate-700">0%</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- THE THREE-COLUMN INTERACTIVE BOARD -->
+        <div id="columns-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- COLUMN 1: DISCARD PILE (Col Span 3) -->
+            <div 
+                id="col-discard"
+                ondragover="allowDrop(event)"
+                ondrop="dropCard(event, 'discard')"
+                class="lg:col-span-3 bg-slate-100 rounded-2xl border-2 border-dashed border-slate-200 p-4 min-h-[550px] flex flex-col gap-4 transition-all duration-200"
+            >
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-slate-200 p-1.5 rounded text-slate-600">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Discard Pile</h3>
+                            <p class="text-[10px] text-slate-500">Omitted / Not Crucial</p>
+                        </div>
+                    </div>
+                    <span id="discard-badge" class="bg-slate-200 text-slate-700 font-mono text-[11px] font-black px-2 py-0.5 rounded-full">
+                        0
+                    </span>
+                </div>
+
+                <div id="discard-list" class="flex-grow flex flex-col gap-2 overflow-y-auto max-h-[600px] pr-1 custom-scrollbar">
+                    <!-- Cards dynamically injected -->
+                </div>
+            </div>
+
+            <!-- COLUMN 2: UNSORTED DECK / MAIN POOL (Col Span 5) -->
+            <div 
+                id="col-unsorted"
+                ondragover="allowDrop(event)"
+                ondrop="dropCard(event, 'unsorted')"
+                class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 min-h-[550px] flex flex-col gap-4 transition-all duration-200"
+            >
+                <div class="flex flex-col gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <div class="bg-slate-100 p-1.5 rounded text-slate-700">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Unsorted Cards</h3>
+                                <p class="text-[10px] text-slate-500">Pick qualities to sort</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Search Field for Fast Filter -->
+                        <div class="relative shrink-0 w-full sm:w-48">
+                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400">
+                                <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <input
+                                id="search-input"
+                                type="text"
+                                placeholder="Quick search pool..."
+                                oninput="filterUnsortedCards()"
+                                class="w-full pl-8 pr-2.5 py-1 bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-indigo-500 rounded-lg text-xs text-slate-800 focus:outline-none"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- ACCORDION: ADD CUSTOM VALUE CARD -->
+                    <div id="custom-value-creator" class="bg-indigo-50/50 rounded-xl border border-indigo-100 p-3 mt-1">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-950 mb-2">
+                            <i data-lucide="plus-circle" class="w-4.5 h-4.5 text-indigo-600"></i> Add Custom Value Card
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+                            <input 
+                                id="custom-val-name" 
+                                type="text" 
+                                placeholder="Value Title (e.g., Authenticity)" 
+                                class="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"
+                            />
+                            <input 
+                                id="custom-val-desc" 
+                                type="text" 
+                                placeholder="Short description..." 
+                                class="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"
+                            />
+                        </div>
+                        <button 
+                            onclick="createCustomValueCard()" 
+                            class="w-full py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg text-xs transition flex items-center justify-center gap-1 shadow-sm"
+                        >
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Inject Custom Card Into Pool
+                        </button>
+                    </div>
+                </div>
+
+                <div id="unsorted-list" class="flex-grow grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto max-h-[600px] pr-1 custom-scrollbar">
+                    <!-- Cards dynamically injected -->
+                </div>
+            </div>
+
+            <!-- COLUMN 3: PERSONAL VALUES / KEEPERS (Col Span 4) -->
+            <div 
+                id="col-keep"
+                ondragover="allowDrop(event)"
+                ondrop="dropCard(event, 'keep')"
+                class="lg:col-span-4 bg-indigo-50/20 rounded-2xl border-2 border-dashed border-indigo-500/20 p-4 min-h-[550px] flex flex-col gap-4 transition-all duration-200"
+            >
+                <div class="flex items-center justify-between border-b border-indigo-100 pb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-indigo-600 p-1.5 rounded text-white shadow-sm">
+                            <i data-lucide="heart" class="w-4 h-4 fill-white animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Personal Values</h3>
+                            <p class="text-[10px] text-slate-500">Max 15 Core Goals &bull; Rearrange</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="keep-badge" class="bg-indigo-600 text-white font-mono text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                            0
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-bold">/ 15</span>
+                    </div>
+                </div>
+
+                <!-- Limit Warning Header Area -->
+                <div id="keep-limit-warning" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-tight flex items-start gap-2 animate-fadeIn">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <strong class="font-bold text-amber-950">Limit of 15 slots filled!</strong> To prioritize effectively, swap values or discard some before appending more.
+                    </div>
+                </div>
+
+                <div id="keep-list" class="flex-grow flex flex-col gap-2 overflow-y-auto max-h-[600px] pr-1 custom-scrollbar">
+                    <!-- Cards dynamically injected -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- REFLECTION JOURNAL CARD -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mt-2">
+            <h3 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 mb-3 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4.5 h-4.5 text-slate-700"></i> Reflection Statement & Synthesis
+            </h3>
+            <p class="text-xs text-slate-500 mb-2 leading-relaxed">
+                Reflect on your selection. What does this arrangement say about your core compass? This journal note will be appended directly at the end of your printable document.
+            </p>
+            <textarea
+                id="reflection-text"
+                placeholder="Type your notes or reflection statement here (e.g., 'My core priorities of integrity and freedom are non-negotiable foundations...')"
+                rows="3"
+                oninput="updatePrintMetadata()"
+                class="w-full bg-slate-50 hover:bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-slate-500 rounded-xl p-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-500 transition-all"
+            ></textarea>
+        </div>
+
+    </main>
+
+    <!-- SCREEN ONLY FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="font-bold text-slate-700">Personal Values Clarification App</p>
+                <p class="mt-0.5">Compliant with interactive personal development resources and worksheets.</p>
+            </div>
+            <div class="flex gap-4 font-medium">
+                <span class="text-slate-400">Drag & drop or tap buttons to sort</span>
+                <span>&bull;</span>
+                <span class="text-slate-400">Print as PDF directly in browser</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CUSTOM DIALOG MODAL -->
+    <div id="reset-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden no-print">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl">
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center p-2.5 bg-red-100 rounded-full text-red-600 mb-4">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">Are you absolutely sure?</h4>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                    This action will reset your board, returning all cards back to the Unsorted pool. This process is irreversible.
+                </p>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button 
+                    onclick="hideResetModal()" 
+                    class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition"
+                >
+                    Cancel
+                </button>
+                <button 
+                    onclick="resetAllCards()" 
+                    class="flex-1 py-2 bg-slate-900 hover:bg-slate-855 text-white text-xs font-semibold rounded-xl transition"
+                >
+                    Reset Board
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HIGH-FIDELITY PRINT WORKFLOW LAYOUT SYSTEM -->
+    <!-- ========================================== -->
+    <div class="print-report-container p-8 hidden">
+        
+        <!-- Print Header -->
+        <div class="border-b-2 border-slate-900 pb-4 mb-6 flex justify-between items-end">
+            <div>
+                <h1 id="print-sheet-title" class="text-3xl font-black tracking-tight text-slate-900 uppercase">
+                    My Personal Core Values
+                </h1>
+                <p class="text-xs text-slate-500 mt-1">
+                    Constructed & Clarified using the Interactive Personal Values Clarification Tool
+                </p>
+            </div>
+            <div class="text-right">
+                <p class="text-xs font-bold text-slate-800">Date: <span id="print-date"></span></p>
+                <p id="print-owner-name-container" class="text-sm font-black text-slate-900 mt-0.5 hidden">
+                    Owner: <span id="print-owner-name"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Priority Rankings Block -->
+        <div class="mb-6">
+            <h2 class="text-lg font-black text-slate-900 border-b border-slate-300 pb-1 mb-4">
+                Ranked Personal Values (Top 15 Priorities Capped: <span id="print-keep-count">0</span>)
+            </h2>
+            <div id="print-keep-list" class="grid grid-cols-2 gap-4">
+                <!-- Ranked kept items print cards are dynamically injected here -->
+            </div>
+            <p id="print-keep-empty" class="text-xs text-slate-400 italic hidden">No qualities were moved to the Personal Values stack.</p>
+        </div>
+
+        <!-- Reflection Output Box -->
+        <div id="print-reflection-container" class="border border-slate-400 bg-slate-50 p-4 rounded-xl mb-6 page-break-inside-avoid hidden">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Personal Reflection Statement</h3>
+            <p id="print-reflection-text" class="text-xs text-slate-800 leading-relaxed font-serif whitespace-pre-wrap"></p>
+        </div>
+
+        <!-- Discarded checklist -->
+        <div id="print-discard-container" class="mt-8 page-break-before-auto hidden">
+            <h2 class="text-base font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3">
+                Excluded Qualities Stack
+            </h2>
+            <div id="print-discard-list" class="flex flex-wrap gap-2">
+                <!-- Excluded item badges are dynamically injected here -->
+            </div>
+        </div>
+
+        <!-- Submission Stamp -->
+        <div class="border-t border-slate-300 mt-12 pt-4 text-center text-[10px] text-slate-400 flex justify-between items-center">
+            <p>Generated via Personal Values Clarification Application based on Handout Exercise-1.</p>
+            <p>&copy; 2026 Personal Ethics & Goal Setting Resources</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE JAVASCRIPT STATE ENGINE -->
+    <!-- ========================================== -->
+    <script>
+        // Core 35 Values Data List from Pages 1-5 of hand-out
+        const CORE_VALUES = [
+            { id: "advancement", name: "Advancement", description: "Growth, professional advancement, personal maturity." },
+            { id: "beauty", name: "Beauty", description: "Appreciation of loveliness, e.g., enjoying art, nature, work." },
+            { id: "cooperation", name: "Cooperation", description: "Communication, team effort, working together." },
+            { id: "creativity", name: "Creativity", description: "Freedom, imagination, desire for new ideas." },
+            { id: "dedication", name: "Dedication", description: "Passionate belief in something." },
+            { id: "faith", name: "Faith", description: "Believing in yourself, a higher power, the goodness of life." },
+            { id: "freedom", name: "Freedom", description: "Absence of necessity or coercion; liberation, independence." },
+            { id: "health", name: "Health", description: "Physical and mental well-being." },
+            { id: "helpfulness", name: "Helpfulness", description: "Sense of concern for and outreach to the needs of others." },
+            { id: "integrity", name: "Integrity", description: "Moral and intellectual honesty." },
+            { id: "love", name: "Love", description: "Personal warm feelings of caring and affection." },
+            { id: "honesty", name: "Honesty", description: "Fairness, straightforwardness, sincerity, truthfulness." },
+            { id: "justice", name: "Justice", description: "Fairness, balance, moral equality." },
+            { id: "loyalty", name: "Loyalty", description: "Faithfulness to another person; to an idea; to a vision." },
+            { id: "knowledge", name: "Knowledge", description: "Seeking and learning new insights." },
+            { id: "life", name: "Life", description: "Principle or force distinctive of animate beings." },
+            { id: "morality", name: "Morality", description: "Ethical standards, conscience, sense of right and wrong." },
+            { id: "openness", name: "Openness", description: "Willingness to try new things." },
+            { id: "patience", name: "Patience", description: "Bearing pains or trials calmly; steadfastness in suffering or crisis." },
+            { id: "pleasure", name: "Pleasure", description: "What you enjoy; what delights you." },
+            { id: "power", name: "Power", description: "Ability to lead, direct, persuade, control." },
+            { id: "professionalism", name: "Professionalism", description: "Commitment to quality; pride in your work." },
+            { id: "recognition", name: "Recognition", description: "To receive special attention; to feel important." },
+            { id: "religion", name: "Religion", description: "Belief in a supreme Being; a spiritual relationship with others." },
+            { id: "responsibility", name: "Responsibility", description: "Accountability, maturity, ability to respond." },
+            { id: "security", name: "Security", description: "Having the essentials you need to live." },
+            { id: "sensitivity", name: "Sensitivity", description: "Awareness, responsiveness, approachability." },
+            { id: "social", name: "Social", description: "Lots of fun, friends, companionship." },
+            { id: "success", name: "Success", description: "Attainment of wealth; favor or eminence; achieving your goals." },
+            { id: "trustworthiness", name: "Trustworthiness", description: "Dependability; deserving of confidence." },
+            { id: "vitality", name: "Vitality", description: "Spirit, life, intuition." },
+            { id: "wealth", name: "Wealth", description: "Material income, possessions." },
+            { id: "wisdom", name: "Wisdom", description: "Mature understanding of life." },
+            { id: "worthwhileness", name: "Worthwhileness", description: "Acceptance and appreciation as a person - not a thing." },
+            { id: "work", name: "Work", description: "Feeling good about your job; a challenging and rewarding job." }
+        ];
+
+        // Store custom user-added cards separately to support reset & search
+        const valuesMap = {};
+        CORE_VALUES.forEach(v => { valuesMap[v.id] = v; });
+
+        let unsorted = CORE_VALUES.map(v => v.id);
+        let keep = [];
+        let discard = [];
+
+        let draggedCardId = null;
+        let draggedSourceCol = null;
+
+        window.onload = function() {
+            document.getElementById('print-date').innerText = new Date().toLocaleDateString();
+            renderAllColumns();
+            updateProgress();
+            lucide.createIcons();
+        };
+
+        function renderAllColumns() {
+            renderUnsortedColumn();
+            renderDiscardColumn();
+            renderKeepColumn();
+            updateProgress();
+            renderPrintReport();
+        }
+
+        // Warning Popup (Alternative to alert)
+        function showWarningToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.innerText = message;
+            
+            // Slide in
+            toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                // Slide out
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-100px]', 'opacity-0');
+            }, 5000);
+        }
+
+        function createCustomValueCard() {
+            const nameInput = document.getElementById('custom-val-name');
+            const descInput = document.getElementById('custom-val-desc');
+            const name = nameInput.value.trim();
+            const desc = descInput.value.trim();
+
+            if (!name) {
+                showWarningToast("Please enter a Title for your custom value card.");
+                return;
+            }
+
+            const id = 'custom_' + Date.now();
+            const newCard = {
+                id: id,
+                name: name,
+                description: desc || "Personalized value defined by you."
+            };
+
+            // Register in global registry
+            valuesMap[id] = newCard;
+            // Add to unsorted array
+            unsorted.unshift(id);
+
+            // Reset inputs
+            nameInput.value = '';
+            descInput.value = '';
+
+            // Re-render
+            renderAllColumns();
+            showWarningToast(`Custom card "${name}" successfully injected into the deck!`);
+        }
+
+        function renderUnsortedColumn() {
+            const listEl = document.getElementById('unsorted-list');
+            listEl.innerHTML = '';
+            
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const filtered = unsorted.filter(id => {
+                const item = valuesMap[id];
+                return item.name.toLowerCase().includes(searchQuery) || 
+                       item.description.toLowerCase().includes(searchQuery);
+            });
+
+            if (filtered.length === 0) {
+                if (unsorted.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="col-span-1 sm:col-span-2 flex flex-col items-center justify-center py-16 text-center text-slate-400">
+                            <i data-lucide="check-circle" class="w-10 h-10 mb-2 text-indigo-600"></i>
+                            <p class="text-xs font-bold text-slate-800">All Core Cards Sorted!</p>
+                            <p class="text-[10px] mt-1 max-w-[250px] leading-relaxed">
+                                Review and prioritize your curated list (up to 15) in the <strong>Personal Values</strong> stack.
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    listEl.innerHTML = `
+                        <div class="col-span-1 sm:col-span-2 flex flex-col items-center justify-center py-16 text-center text-slate-400">
+                            <i data-lucide="search" class="w-8 h-8 mb-1.5 opacity-50"></i>
+                            <p class="text-[11px] font-semibold">No matches found</p>
+                            <p class="text-[9px] mt-0.5 font-normal">Try a different keyword.</p>
+                        </div>
+                    `;
+                }
+                lucide.createIcons();
+                return;
+            }
+
+            filtered.forEach(id => {
+                const val = valuesMap[id];
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/10 cursor-grab hover:shadow shadow-sm transition-all flex flex-col justify-between group";
+                card.draggable = true;
+                card.setAttribute('ondragstart', `handleDragStart(event, '${id}', 'unsorted')`);
+                card.setAttribute('ondragend', 'handleDragEnd()');
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-1">
+                            <h4 class="text-xs font-bold text-slate-800 group-hover:text-indigo-950 transition">${val.name}</h4>
+                            ${id.startsWith('custom_') ? '<span class="text-[8px] font-extrabold uppercase bg-indigo-100 text-indigo-700 px-1 py-0.5 rounded tracking-wide shrink-0">Custom</span>' : ''}
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">${val.description}</p>
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 mt-3 pt-2 border-t border-slate-100">
+                        <button
+                            onclick="moveCard('${id}', 'unsorted', 'discard')"
+                            class="px-2 py-0.5 text-[9px] font-bold text-slate-400 hover:text-red-600 bg-white hover:bg-red-50 border border-slate-200 rounded transition"
+                        >
+                            Discard
+                        </button>
+                        <button
+                            onclick="moveCard('${id}', 'unsorted', 'keep')"
+                            class="px-2 py-0.5 text-[9px] font-bold text-indigo-600 hover:text-white bg-white hover:bg-indigo-600 border border-slate-200 hover:border-indigo-600 rounded transition flex items-center gap-0.5"
+                        >
+                            Keep <i data-lucide="plus" class="w-2 h-2"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function renderDiscardColumn() {
+            const listEl = document.getElementById('discard-list');
+            document.getElementById('discard-badge').innerText = discard.length;
+            listEl.innerHTML = '';
+
+            if (discard.length === 0) {
+                listEl.innerHTML = `
+                    <div class="flex-grow flex flex-col items-center justify-center py-12 text-center text-slate-400 border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
+                        <i data-lucide="trash-2" class="w-8 h-8 mb-2 opacity-50 stroke-[1.5]"></i>
+                        <p class="text-[11px] font-semibold">Discard pile is empty</p>
+                        <p class="text-[9px] mt-0.5 max-w-[150px] leading-tight">Drag or click cards to move them here.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            discard.forEach(id => {
+                const val = valuesMap[id];
+                const card = document.createElement('div');
+                card.className = "bg-white p-3 rounded-xl border border-slate-200 shadow-sm cursor-grab hover:shadow-md hover:border-slate-300 transition-all group";
+                card.draggable = true;
+                card.setAttribute('ondragstart', `handleDragStart(event, '${id}', 'discard')`);
+                card.setAttribute('ondragend', 'handleDragEnd()');
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-1">
+                        <div class="flex items-center gap-1.5">
+                            <h4 class="text-xs font-bold text-slate-700 group-hover:text-slate-900 transition">${val.name}</h4>
+                            ${id.startsWith('custom_') ? '<span class="text-[8px] font-extrabold bg-indigo-50 text-indigo-600 px-1 py-0.5 rounded">Custom</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button
+                                onclick="moveCard('${id}', 'discard', 'unsorted')"
+                                class="p-1 hover:bg-slate-100 text-slate-400 hover:text-slate-700 rounded transition"
+                                title="Send back to unsorted"
+                            >
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button
+                                onclick="moveCard('${id}', 'discard', 'keep')"
+                                class="p-1 bg-slate-150 hover:bg-indigo-50 text-indigo-600 rounded transition"
+                                title="Move to Personal Values"
+                            >
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">${val.description}</p>
+                `;
+                listEl.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function renderKeepColumn() {
+            const listEl = document.getElementById('keep-list');
+            const keepCount = keep.length;
+            document.getElementById('keep-badge').innerText = keepCount;
+            listEl.innerHTML = '';
+
+            const warningEl = document.getElementById('keep-limit-warning');
+            if (keepCount >= 15) {
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+
+            if (keepCount === 0) {
+                listEl.innerHTML = `
+                    <div class="flex-grow flex flex-col items-center justify-center py-12 text-center text-slate-400 border border-dashed border-indigo-200 rounded-xl bg-white">
+                        <i data-lucide="heart" class="w-8 h-8 mb-2 text-indigo-300 stroke-[1.5]"></i>
+                        <p class="text-[11px] font-semibold text-slate-800">Your keepers list is empty</p>
+                        <p class="text-[9px] mt-0.5 max-w-[180px] leading-tight text-slate-500">
+                            Move up to 15 core cards here, then arrange them top to bottom.
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            keep.forEach((id, index) => {
+                const val = valuesMap[id];
+                const card = document.createElement('div');
+                card.className = "bg-white p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:ring-1 hover:ring-indigo-300 cursor-grab hover:shadow-md transition-all flex items-start gap-2";
+                card.draggable = true;
+                card.setAttribute('ondragstart', `handleDragStart(event, '${id}', 'keep')`);
+                card.setAttribute('ondragend', 'handleDragEnd()');
+
+                card.innerHTML = `
+                    <span class="bg-indigo-50 text-indigo-850 border border-indigo-100 font-mono text-[10px] font-black w-5 h-5 rounded flex items-center justify-center shrink-0">
+                        ${index + 1}
+                    </span>
+                    
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-start gap-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h4 class="text-xs font-black text-slate-900">${val.name}</h4>
+                                ${id.startsWith('custom_') ? '<span class="text-[8px] font-extrabold bg-indigo-50 text-indigo-600 px-1 py-0.5 rounded">Custom</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-0.5">
+                                <button
+                                    onclick="shiftPriority(${index}, 'up')"
+                                    ${index === 0 ? 'disabled' : ''}
+                                    class="p-0.5 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition ${index === 0 ? 'opacity-20 cursor-not-allowed' : ''}"
+                                    title="Rank higher"
+                                >
+                                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button
+                                    onclick="shiftPriority(${index}, 'down')"
+                                    ${index === keepCount - 1 ? 'disabled' : ''}
+                                    class="p-0.5 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition ${index === keepCount - 1 ? 'opacity-20 cursor-not-allowed' : ''}"
+                                    title="Rank lower"
+                                >
+                                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button
+                                    onclick="moveCard('${id}', 'keep', 'discard')"
+                                    class="p-0.5 hover:bg-red-50 text-slate-400 hover:text-red-600 rounded transition"
+                                    title="Discard"
+                                >
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-relaxed pr-1">${val.description}</p>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function moveCard(cardId, fromCol, toCol) {
+            // Guardrail: enforce maximum of 15 keep cards
+            if (toCol === 'keep' && keep.length >= 15) {
+                showWarningToast("Focus limit reached! Your Personal Values stack is capped at the top 15 values. Please discard some before adding new ones.");
+                return;
+            }
+
+            if (fromCol === 'unsorted') {
+                unsorted = unsorted.filter(id => id !== cardId);
+            } else if (fromCol === 'keep') {
+                keep = keep.filter(id => id !== cardId);
+            } else if (fromCol === 'discard') {
+                discard = discard.filter(id => id !== cardId);
+            }
+
+            if (toCol === 'unsorted') {
+                unsorted.push(cardId);
+            } else if (toCol === 'keep') {
+                keep.push(cardId);
+            } else if (toCol === 'discard') {
+                discard.push(cardId);
+            }
+
+            renderAllColumns();
+        }
+
+        function filterUnsortedCards() {
+            renderUnsortedColumn();
+        }
+
+        function shiftPriority(index, direction) {
+            if (direction === 'up' && index === 0) return;
+            if (direction === 'down' && index === keep.length - 1) return;
+
+            const targetIndex = direction === 'up' ? index - 1 : index + 1;
+            const temp = keep[index];
+            keep[index] = keep[targetIndex];
+            keep[targetIndex] = temp;
+
+            renderAllColumns();
+        }
+
+        function handleDragStart(event, cardId, sourceCol) {
+            draggedCardId = cardId;
+            draggedSourceCol = sourceCol;
+            event.dataTransfer.setData('text/plain', cardId);
+            
+            if (sourceCol !== 'discard') document.getElementById('col-discard').classList.add('bg-red-50/50', 'border-red-300');
+            if (sourceCol !== 'keep') document.getElementById('col-keep').classList.add('bg-indigo-100/30', 'border-indigo-400');
+            if (sourceCol !== 'unsorted') document.getElementById('col-unsorted').classList.add('bg-slate-100/30', 'border-slate-300');
+        }
+
+        function handleDragEnd() {
+            document.getElementById('col-discard').classList.remove('bg-red-50/50', 'border-red-300');
+            document.getElementById('col-keep').classList.remove('bg-indigo-100/30', 'border-indigo-400');
+            document.getElementById('col-unsorted').classList.remove('bg-slate-100/30', 'border-slate-300');
+        }
+
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+
+        function dropCard(event, targetCol) {
+            event.preventDefault();
+            const cardId = event.dataTransfer.getData('text/plain') || draggedCardId;
+            
+            if (cardId && draggedSourceCol && draggedSourceCol !== targetCol) {
+                moveCard(cardId, draggedSourceCol, targetCol);
+            }
+            
+            draggedCardId = null;
+            draggedSourceCol = null;
+            handleDragEnd();
+        }
+
+        function updateProgress() {
+            // Unsorted list is length of unsorted. Sorted includes everything else
+            const total = CORE_VALUES.length + Object.keys(valuesMap).filter(k => !CORE_VALUES.some(v => v.id === k)).length;
+            const sortedCount = keep.length + discard.length;
+            const percentage = Math.round((sortedCount / total) * 100);
+
+            document.getElementById('sorted-count-text').innerText = sortedCount;
+            document.getElementById('total-count-text').innerText = total;
+            document.getElementById('progress-percentage-text').innerText = `${percentage}%`;
+
+            const circle = document.getElementById('progress-circle');
+            const circumference = 2 * Math.PI * 20; // ~125.66
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.setAttribute('stroke-dashoffset', offset);
+        }
+
+        function showResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function hideResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function resetAllCards() {
+            // Restore CORE_VALUES list
+            unsorted = CORE_VALUES.map(v => v.id);
+            // Delete custom values in map
+            Object.keys(valuesMap).forEach(key => {
+                if (!CORE_VALUES.some(v => v.id === key)) {
+                    delete valuesMap[key];
+                }
+            });
+            keep = [];
+            discard = [];
+            document.getElementById('search-input').value = '';
+            document.getElementById('user-name').value = '';
+            document.getElementById('user-title').value = 'My Personal Core Values';
+            document.getElementById('reflection-text').value = '';
+            
+            hideResetModal();
+            renderAllColumns();
+            updatePrintMetadata();
+            showWarningToast("Clarification deck completely reset.");
+        }
+
+        function toggleGuide() {
+            const guide = document.getElementById('instructions-guide');
+            const text = document.getElementById('guide-btn-text');
+            if (guide.classList.contains('hidden')) {
+                guide.classList.remove('hidden');
+                text.innerText = "Hide Guide";
+            } else {
+                guide.classList.add('hidden');
+                text.innerText = "View Guide";
+            }
+        }
+
+        function updatePrintMetadata() {
+            const ownerName = document.getElementById('user-name').value;
+            const docTitle = document.getElementById('user-title').value;
+            const refText = document.getElementById('reflection-text').value;
+
+            document.getElementById('print-sheet-title').innerText = docTitle || "My Personal Core Values";
+            
+            if (ownerName.trim()) {
+                document.getElementById('print-owner-name-container').classList.remove('hidden');
+                document.getElementById('print-owner-name').innerText = ownerName;
+            } else {
+                document.getElementById('print-owner-name-container').classList.add('hidden');
+            }
+
+            if (refText.trim()) {
+                document.getElementById('print-reflection-container').classList.remove('hidden');
+                document.getElementById('print-reflection-text').innerText = refText;
+            } else {
+                document.getElementById('print-reflection-container').classList.add('hidden');
+            }
+        }
+
+        function renderPrintReport() {
+            const printKeepEl = document.getElementById('print-keep-list');
+            const printDiscardEl = document.getElementById('print-discard-list');
+            
+            printKeepEl.innerHTML = '';
+            printDiscardEl.innerHTML = '';
+
+            document.getElementById('print-keep-count').innerText = keep.length;
+
+            if (keep.length === 0) {
+                document.getElementById('print-keep-empty').classList.remove('hidden');
+            } else {
+                document.getElementById('print-keep-empty').classList.add('hidden');
+                keep.forEach((id, index) => {
+                    const val = valuesMap[id];
+                    const printCard = document.createElement('div');
+                    printCard.className = "border border-slate-300 p-3 rounded-lg flex gap-3 items-start page-break-inside-avoid";
+                    printCard.innerHTML = `
+                        <span class="bg-slate-900 text-white font-mono text-[11px] font-bold w-6 h-6 rounded flex items-center justify-center shrink-0">
+                            ${index + 1}
+                        </span>
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="text-xs font-bold text-slate-900">${val.name}</h3>
+                                ${id.startsWith('custom_') ? '<span class="text-[8px] font-bold border border-slate-300 px-1 rounded">Custom</span>' : ''}
+                            </div>
+                            <p class="text-[10px] text-slate-600 mt-0.5 leading-relaxed">${val.description}</p>
+                        </div>
+                    `;
+                    printKeepEl.appendChild(printCard);
+                });
+            }
+
+            if (discard.length > 0) {
+                document.getElementById('print-discard-container').classList.remove('hidden');
+                discard.forEach(id => {
+                    const val = valuesMap[id];
+                    const badge = document.createElement('span');
+                    badge.className = "border border-slate-300 text-slate-600 px-2 py-0.5 rounded text-[9px] font-semibold bg-slate-100 inline-block";
+                    badge.innerText = val.name;
+                    printDiscardEl.appendChild(badge);
+                });
+            } else {
+                document.getElementById('print-discard-container').classList.add('hidden');
+            }
+        }
+
+        function triggerPrint() {
+            renderPrintReport();
+            window.print();
+        }
+    </script>
+</body>
+</html>
